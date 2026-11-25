@@ -1,0 +1,114 @@
+Auktionshallen planering
+
+Användaren
+    Logga in
+    Registrera nytt konto
+    Skapa Auktion
+    Lägga Bud
+    Användaren får inte lägga mer än ett bud på samma Auktion på samma gång
+    Användaren får notis om dom har blivit överbuden
+    Vinnare och Säljare kan chatta
+
+    Användarkonto kan vara admin
+    
+    Kan vara låst
+    Kan anmälas
+    Kan tas bort (soft delete)
+
+    --Databas kolumner--
+    Id
+    Email
+    Password
+    IsBarred bool
+    IsRemoved bool
+    IsAdmin bool
+
+Admin Verktyg
+    Lägg till och Ta bort kategorier
+    Låsa auktioner
+    Ta bort auktioner
+
+
+Auction
+    Auktionen kan ha ett BuyoutPrice men måste inte. Upp till användaren som lägger upp den
+    Status indikerar status av auktionen  
+
+
+    Kan vara gömd
+    Kan vara låst
+    Kan anmälas
+    Kan tas bort (soft delete)
+
+
+    --Databas kolumner--
+    Id
+    BuyoutPrice null
+    MinimumBid
+    CurrentHighestBid
+    Views (Procedure/Trigger)
+    Start Date
+    End Date
+    Category
+    Brand (null)
+    Status
+
+CurrentBids
+    Lagrar all högsta bud på alla aktiva auktioner
+
+
+    --Databas kolumner--
+    Id
+    AuctionId
+    CustomerId 
+    BidAmount 
+    BidDate 
+
+BidHistory
+    Lagrar alla bud som har gjorts någonsin
+
+    --Databas kolumner--
+    CurrentBidsId 
+    AuctionId 
+    CustomerId 
+    BidAmount 
+    BidDate 
+
+CustomerFollowedAuctions
+    Lägg in auktioner man budgivet på automatiskt
+
+
+    --Databas kolumner--
+    AuctionId
+    CustomerId
+
+Status
+    Ger status på en auktion till exempel Public, Draft, Locked, Completed
+   
+    --Databas kolumner--
+    Id
+    Status (varchar)
+
+Payment
+    Gör en faktura i databasen och säger om den är betald eller inte
+
+    --Databas kolumner--
+    CustomerId
+    AuctionId
+    Price 
+    Shipping
+    IsPaid bool
+
+Brands
+    Innehåller möjliga varumärken
+
+
+    --Databas kolumner--
+    Id
+    Name
+
+Categories
+    Innehåller möjliga kategorier
+
+    --Databas kolumner--
+    Id
+    Name
