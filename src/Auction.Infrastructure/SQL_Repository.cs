@@ -97,5 +97,17 @@ class SQL_Query
 
     }
 
+    public static List<Bid> ShowUserBids(int UserId)
+    {
+        using var db = Database.Create();
+
+        var Bids = db.Query<Bid>("Select * from Bid where BidderId = @userid", new{userid = UserId}).ToList();
+
+
+        return Bids;
+    }
+
+    
+
    
 }

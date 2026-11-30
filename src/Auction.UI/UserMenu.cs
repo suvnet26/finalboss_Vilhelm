@@ -41,11 +41,16 @@ public class UserMenu : IMenuOption
             switch (input)
             {
                 case 1:
+                    
                     UserMethods.ShowActiveAuctions();                    
                     break;      
 
                 case 2:
-                        UserMethods.ShowUserListedAuctions(User);
+                    
+                    UserMethods.ShowUserListedAuctions(User);
+                    break;
+                case 3:
+                    UserMethods.ShowUserBids();
                     break;
 
                 case 5:

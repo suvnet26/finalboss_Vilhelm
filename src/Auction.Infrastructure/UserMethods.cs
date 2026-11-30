@@ -116,4 +116,15 @@ class UserMethods
         }
 
     }
+
+
+    public static void ShowUserBids(User user)
+    {
+        int userId = user.id;
+        Console.WriteLine("These are your current bids");   
+        List<Bid> bids = SQL_Query.ShowUserBids(userId);
+        
+        //Show bidAmount its date and the Name of the Auction item
+
+    }
 }
