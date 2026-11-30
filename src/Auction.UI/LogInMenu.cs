@@ -16,7 +16,8 @@ public class LogInMenu : IMenuOption
             //Enter Email
             while(isValid == false)
             {
-            Console.WriteLine("[0] Cancel");
+            
+            Console.WriteLine("\n[0] Cancel");
             Console.WriteLine("Log In");
             Console.WriteLine("Enter Email");
             
@@ -31,6 +32,13 @@ public class LogInMenu : IMenuOption
             {
                 user.Email = input;
             }
+            else if(isValid == false)
+            {   
+                Console.Clear();
+               
+                Console.WriteLine("\nIncorrect Email");
+
+            }
         
             }
             input = "";
@@ -38,7 +46,8 @@ public class LogInMenu : IMenuOption
             //Ange Lösenord
             while(isValid == false)
             {
-                Console.WriteLine("[0] Cancel");
+                Console.Clear();
+                Console.WriteLine("\n[0] Cancel");
                 Console.WriteLine("Log In");
                 Console.WriteLine("Enter Password");
 
@@ -50,6 +59,13 @@ public class LogInMenu : IMenuOption
                 if(isValid == true)
                 {
                     user.Email = input;
+                }
+                else if(isValid == false)
+                {
+                    Console.Clear();
+          
+                    Console.WriteLine("\nIncorrect password");
+
                 }
             }
             UserMenu userMenu = new(user);

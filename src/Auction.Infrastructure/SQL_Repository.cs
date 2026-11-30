@@ -43,4 +43,25 @@ class SQL_Query
 
         return isValid;
     }
+
+    public static int GetUserIdFromEmail(string email)
+    {
+        using var db = Database.Create();
+
+        int id = db.QuerySingle<int>("select Id from User " +
+        "where Email is @Email", new {Email = email});
+
+        return id;
+
+    }
+
+    public static string GetUserNameFromId(int id)
+    {
+        using var db = Database.Create();
+        string name = db.QuerySingle<string>("select Name from User "
+        + "where Id = @Id", new{Id = id});
+
+        return name;
+
+    }
 }
