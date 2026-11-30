@@ -47,6 +47,7 @@ public class UserMenu : IMenuOption
                     break;      
 
                 case 2:
+                        UserMethods.ShowUserListedAuctions(User);
                     break;
 
                 case 5:

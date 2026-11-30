@@ -16,10 +16,17 @@ class UserMethods
 
         auctions = SQL_Query.ShowUserAuctions(userId);
 
+        Console.WriteLine("\n --These are your current auctions--");
+
         foreach(Auctionh item in auctions)
-        {
+        {   
+            Console.WriteLine("---------------");
             Console.WriteLine($"Name: {item.Name}");
-            Console.WriteLine($"CurrentBid: {item.Name}");
+            Console.WriteLine($"StartPrice: {item.StartPrice}");
+            Console.WriteLine($"Start Date: {item.StartDate}");
+            Console.WriteLine($"End Date: {item.EndDate}");
+            //TODO Connect bids to auctions
+            Console.WriteLine("Current Highest Bid: (not implemented)");
         }
 
     }
