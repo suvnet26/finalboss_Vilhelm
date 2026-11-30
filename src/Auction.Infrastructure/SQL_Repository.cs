@@ -31,4 +31,16 @@ class SQL_Query
         return isValid;
 
     }
+
+    public static bool PasswordValidCheck(string password)
+    {
+        bool isValid = false;
+
+        using var db = Database.Create();
+
+        isValid = db.ExecuteScalar<bool>("select exists(select 1 from User where Password @Password)"
+        , new {Password = password});
+
+        return isValid;
+    }
 }

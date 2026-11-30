@@ -1,3 +1,5 @@
+using Auction.Core;
+
 namespace Auction.UI;
 
 
@@ -5,6 +7,13 @@ namespace Auction.UI;
 
 public class UserMenu : IMenuOption
 {
+    User User;
+
+    public UserMenu(User user)
+    {
+        User = user;
+    }
+
     public void Run()
     {
         throw new NotImplementedException();

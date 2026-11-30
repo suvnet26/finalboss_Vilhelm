@@ -1,13 +1,64 @@
 namespace Auction.UI;
-
-
-
+using Auction.Core;
+using Auction.Infrastructure;
 
 public class LogInMenu : IMenuOption
 {
     public void Run()
     {
-        throw new NotImplementedException();
+        string input = "";
+        Console.Clear();
+        bool isValid = false;
+        
+        while(input != "0")
+        {
+            User user = new();
+            //Enter Email
+            while(isValid == false)
+            {
+            Console.WriteLine("[0] Cancel");
+            Console.WriteLine("Log In");
+            Console.WriteLine("Enter Email");
+            
+            input = Console.ReadLine();
+
+            //Kollar om det finns en användare med angiven email
+            // isValid = SQL_Query.EmailValidCheck(input);
+        
+            if(input == "test@email.com") isValid = true;
+
+            if(isValid == true)
+            {
+                user.Email = input;
+            }
+        
+            }
+            input = "";
+            isValid = false;
+            //Ange Lösenord
+            while(isValid == false)
+            {
+                Console.WriteLine("[0] Cancel");
+                Console.WriteLine("Log In");
+                Console.WriteLine("Enter Password");
+
+                input = Console.ReadLine();
+                //Kollar lösenordet
+                //sValid = SQL_Query.PasswordValidCheck(input);
+                if(input == "1234") isValid = true;
+
+                if(isValid == true)
+                {
+                    user.Email = input;
+                }
+            }
+            UserMenu userMenu = new(user);
+
+            userMenu.Run();
+
+            
+        }
+
     }
 
 

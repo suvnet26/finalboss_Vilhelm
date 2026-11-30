@@ -12,7 +12,7 @@ public class Program
         Console.WriteLine("----------------------");
 
         IMenuOption[] options =
-                        [new UserMenu(),
+                        [new LogInMenu(),
                         new RegisterMenu()];
 
         while(true)
