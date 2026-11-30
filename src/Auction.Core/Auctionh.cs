@@ -11,4 +11,5 @@ public class Auctionh
     public string Name {get; set;}
     public int StatusId {get; set;}
 
+    //Status: 1 = Active, 2 = Hidden, 3 = Completed 
 }

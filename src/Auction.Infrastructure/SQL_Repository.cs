@@ -85,4 +85,17 @@ class SQL_Query
 
 
     }
+
+    public static List<Auctionh> ShowActiveAuctions()
+    {
+        using var db = Database.Create();
+
+        var auctions = db.Query<Auctionh>("Select * from Auction where StatusId = 1").ToList();
+
+        return auctions;
+
+
+    }
+
+   
 }

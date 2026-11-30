@@ -5,16 +5,32 @@ class UserMethods
 {
     public static void ShowActiveAuctions()
     {
-        Console.WriteLine("Not implemented yet. Returning to User Menu");
+        List<Auctionh> auctions = SQL_Query.ShowActiveAuctions();
+
+        Console.WriteLine("\n --Active auctions--");
+
+
+        foreach(Auctionh item in auctions)
+        {   
+            Console.WriteLine("---------------");
+            //TODO Get seller name
+            Console.WriteLine($"Seller Name: (Not implemented)");
+            Console.WriteLine($"Name: {item.Name}");
+            Console.WriteLine($"StartPrice: {item.StartPrice}");
+            Console.WriteLine($"Start Date: {item.StartDate}");
+            Console.WriteLine($"End Date: {item.EndDate}");
+            //TODO Connect bids to auctions
+            Console.WriteLine("Current Highest Bid: (not implemented)");
+        }
 
     }
 
     public static void ShowUserListedAuctions(User user)
     {
         int userId = user.id;
-        List<Auctionh> auctions = new();
+        
 
-        auctions = SQL_Query.ShowUserAuctions(userId);
+        List<Auctionh> auctions = SQL_Query.ShowUserAuctions(userId);
 
         Console.WriteLine("\n --These are your current auctions--");
 
