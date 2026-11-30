@@ -9,11 +9,23 @@ class UserMethods
 
     }
 
+    public static void ShowUserListedAuctions(User user)
+    {
+        int userId = user.id;
+        List<Auctionh> auctions = new();
+
+        auctions = SQL_Query.ShowUserAuctions(userId);
+
+        foreach(Auctionh item in auctions)
+        {
+            Console.WriteLine($"Name: {item.Name}");
+            Console.WriteLine($"CurrentBid: {item.Name}");
+        }
+
+    }
+
     public static void CreateAuction(User user)
     {
-        
-        
-
         Console.Clear();
         Console.WriteLine("\n[0] To Cancel \n---Create Auction---");
         Auctionh auction = new();
@@ -76,12 +88,6 @@ class UserMethods
             SQL_Execute.CreateAuction(auction);
             
         }
-       
-
-
-        
-
-
 
     }
 }

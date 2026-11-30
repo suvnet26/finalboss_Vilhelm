@@ -73,4 +73,16 @@ class SQL_Query
         return name;
 
     }
+
+    public static List<Auctionh> ShowUserAuctions(int UserId)
+    {
+        using var db = Database.Create();
+
+        var auctions = db.Query<Auctionh>("Select * from Auction where SellerId = @userId"
+        , new{userId = UserId}).ToList();
+
+        return auctions;
+
+
+    }
 }
