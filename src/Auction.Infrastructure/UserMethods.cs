@@ -16,11 +16,11 @@ class UserMethods
 
         Console.Clear();
         Console.WriteLine("\n[0] To Cancel \n---Create Auction---");
-        Auction auction = new();
+        Auctionh auction = new();
         auction.SellerId = user.id;
         Console.WriteLine("Enter Auction Item Name: ");
         string input = Console.ReadLine();
-        if(input == "0") return; // Cancel
+        if(input == "0") return; // Avbryt
         auction.Name = input;
 
         decimal Price;
@@ -28,7 +28,7 @@ class UserMethods
         while(true)
         {
             input = Console.ReadLine() ?? "";
-            if(input == "0") return; // Cancel
+            if(input == "0") return; // Avbryt
             if(decimal.TryParse(input, out Price)) break;
             Console.WriteLine("Invalid Price");
         }
@@ -40,7 +40,7 @@ class UserMethods
         while(true)
         {
             input = Console.ReadLine() ?? "";
-            if(input == "0") return; // Cancel
+            if(input == "0") return; // Avbryt
             if(DateTime.TryParse(input, out date)) break;
             Console.WriteLine("Invalid date, try again (yyyy-mm-dd): ");
         }

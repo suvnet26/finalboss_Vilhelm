@@ -1,6 +1,6 @@
 namespace Auction.Core;
 
-public class Auction
+public class Auctionh
 {
     public int Id {get; set;}
 

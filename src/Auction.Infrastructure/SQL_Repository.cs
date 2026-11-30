@@ -15,6 +15,15 @@ class SQL_Execute
         , new {Email = user.Email, Password = user.Password, Name = user.Name});
 
     }
+
+    public static void CreateAuction(Auctionh auction)
+    {
+        using var db = Database.Create();
+
+        db.Execute("insert into Auction(SellerId, StartDate, EndDate, StartPrice, Name, StatusId)"+ 
+        "values(@SellerId, @StartDate, @EndDate, @StartPrice, @Name,@StatusId)",
+        new {SellerId = auction.SellerId, StartDate = auction.StartDate, EndDate = auction.StartDate, Name = auction.Name, StatusId = auction.StatusId});
+    }
 }
 
 class SQL_Query
