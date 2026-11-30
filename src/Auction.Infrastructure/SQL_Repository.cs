@@ -16,3 +16,19 @@ class SQL_Execute
 
     }
 }
+
+class SQL_Query
+{
+    public static bool EmailValidCheck(string email)
+    {
+        bool isValid = false;
+
+        using var db = Database.Create();
+
+        isValid = db.ExecuteScalar<bool>("select exists(select 1 from User where Email @Email)"
+        , new {Email = email});
+
+        return isValid;
+
+    }
+}
