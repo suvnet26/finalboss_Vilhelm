@@ -23,6 +23,9 @@ class UserMethods
             Console.WriteLine("Current Highest Bid: (not implemented)");
         }
 
+        //TODO Make bidding function
+        Console.WriteLine("Select an Auction to make a bid");
+
     }
 
     public static void ShowUserListedAuctions(User user)

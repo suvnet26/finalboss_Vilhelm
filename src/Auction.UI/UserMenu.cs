@@ -41,9 +41,7 @@ public class UserMenu : IMenuOption
             switch (input)
             {
                 case 1:
-                    UserMethods.ShowActiveAuctions();
-                    Console.WriteLine("Press any key to continue...");
-                    Console.ReadKey();
+                    UserMethods.ShowActiveAuctions();                    
                     break;      
 
                 case 2:
