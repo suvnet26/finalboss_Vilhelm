@@ -1,6 +1,6 @@
 namespace Auction.Core;
 
-public interface IAccountRepository
+public interface IUserRepository
 {
-    Account GetAccountId(int id);
+    User GetUserId(int id);
 }

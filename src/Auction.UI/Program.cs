@@ -3,10 +3,31 @@
 using Auction.Core;
 using Auction.Infrastructure;
 
-class Program
+public class Program
 {
+
     static void Main()
     {
+        Console.WriteLine("WELCOME TO AUKTION");
+        Console.WriteLine("----------------------");
+
+        IMenuOption[] options =
+                        [new UserMenu(),
+                        new RegisterMenu()];
+
+        while(true)
+        {
         
+
+        foreach (var item in options)
+        {
+        Console.WriteLine(item);
+        }
+
+        Console.Write("Val: ");
+        var input = int.Parse(Console.ReadLine());
+
+        options[input-1].Run();   
+        }       
     }
 }
