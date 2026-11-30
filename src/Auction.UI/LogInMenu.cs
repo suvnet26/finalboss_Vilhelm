@@ -23,6 +23,8 @@ public class LogInMenu : IMenuOption
             
             input = Console.ReadLine();
 
+            if(input == "0") return; // Cancel → back to Main
+
             //Kollar om det finns en användare med angiven email
             // isValid = SQL_Query.EmailValidCheck(input);
         
@@ -52,13 +54,16 @@ public class LogInMenu : IMenuOption
                 Console.WriteLine("Enter Password");
 
                 input = Console.ReadLine();
+
+                if(input == "0") return; // Cancel → back to Main
+
                 //Kollar lösenordet
                 //sValid = SQL_Query.PasswordValidCheck(input);
                 if(input == "1234") isValid = true;
 
                 if(isValid == true)
                 {
-                    user.Email = input;
+                    user.Password = input;
                 }
                 else if(isValid == false)
                 {
@@ -71,6 +76,8 @@ public class LogInMenu : IMenuOption
             UserMenu userMenu = new(user);
 
             userMenu.Run();
+
+            return;
 
             
         }
