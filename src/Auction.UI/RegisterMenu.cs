@@ -21,7 +21,9 @@ public class RegisterMenu : IMenuOption
         Console.WriteLine("Enter Name: ");
         user.Name = Console.ReadLine();
         Console.WriteLine("Registering Complete");
-        SQL_Execute.RegisterUser(user);
+        
+        //Disabled currently
+        //SQL_Execute.RegisterUser(user);
 
     }
 
