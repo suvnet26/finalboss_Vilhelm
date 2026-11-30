@@ -9,19 +9,27 @@ class UserMethods
 
     }
 
-    public static void CreateAuction()
+    public static void CreateAuction(User user)
     {
+        
+        
+
         Console.Clear();
-        Console.WriteLine("\n---Create Auction---");
+        Console.WriteLine("\n[0] To Cancel \n---Create Auction---");
         Auction auction = new();
+        auction.SellerId = user.id;
         Console.WriteLine("Enter Auction Item Name: ");
         string input = Console.ReadLine();
+        if(input == "0") return; // Cancel
         auction.Name = input;
-        
+
         decimal Price;
         Console.WriteLine("Start price: ");
-        while(!decimal.TryParse(Console.ReadLine(), out Price))
+        while(true)
         {
+            input = Console.ReadLine() ?? "";
+            if(input == "0") return; // Cancel
+            if(decimal.TryParse(input, out Price)) break;
             Console.WriteLine("Invalid Price");
         }
         auction.StartPrice = Price;
@@ -29,20 +37,51 @@ class UserMethods
 
         DateTime date;
         Console.WriteLine("Enter Start Date (yyyy-mm-dd): ");
-        while(!DateTime.TryParse(Console.ReadLine(), out date))
+        while(true)
         {
+            input = Console.ReadLine() ?? "";
+            if(input == "0") return; // Cancel
+            if(DateTime.TryParse(input, out date)) break;
             Console.WriteLine("Invalid date, try again (yyyy-mm-dd): ");
         }
         auction.StartDate = date;
-        
+
         Console.WriteLine("How many days should the Auction go on for?: ");
         int days;
-        while(!int.TryParse(Console.ReadLine(), out days))
+        while(true)
         {
+            input = Console.ReadLine() ?? "";
+            if(input == "0") return; // Cancel
+            if(int.TryParse(input, out days)) break;
             Console.WriteLine("Invalid amount of days");
         }
-        
+
         auction.EndDate = date.AddDays(days);
+
+        Console.Clear();
+        Console.WriteLine("\n Your Auction: ");
+        Console.WriteLine($"Name: {auction.Name}");
+        Console.WriteLine($"Start Price: {auction.StartPrice}");
+        Console.WriteLine($"Start Date: {auction.StartDate}");
+        Console.WriteLine($"End Date: {auction.EndDate}");
+
+        Console.WriteLine("Create and Publish Auction? (y/n)");
+        Console.WriteLine("(n) will return to User Menu and not save Auction: ");
+
+        input = Console.ReadLine();
+        if(input == "0" || input == "n") return;
+        else if (input == "y")
+        {
+            auction.StatusId = 1;
+            SQL_Execute.CreateAuction(auction);
+            
+        }
+       
+
+
+        
+
+
 
     }
 }

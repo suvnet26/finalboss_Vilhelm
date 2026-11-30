@@ -3,6 +3,8 @@ namespace Auction.Core;
 public class Auction
 {
     public int Id {get; set;}
+
+    public int SellerId {get; set;}
     public DateTime StartDate {get; set;}
     public DateTime EndDate {get; set;}
     public decimal StartPrice {get; set;}

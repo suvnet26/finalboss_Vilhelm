@@ -51,7 +51,7 @@ public class UserMenu : IMenuOption
 
                 case 5:
 
-                    UserMethods.CreateAuction();
+                    UserMethods.CreateAuction(User);
                 
                 break;
 
