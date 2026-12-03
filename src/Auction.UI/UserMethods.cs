@@ -60,17 +60,23 @@ class UserMethods
 
         List<Auctionh> auctions = SQL_Query.ShowUserAuctions(userId);
 
+        
+
         Console.WriteLine("\n --These are your current auctions--");
 
-        foreach(Auctionh item in auctions)
+        for(int i = 0; i < auctions.Count; i++)
         {   
+
+            Auctionh item = auctions[i];
+
+            decimal? highest = SQL_Query.GetHighestBid(item.Id);
+
             Console.WriteLine("---------------");
             Console.WriteLine($"Name: {item.Name}");
             Console.Write($" - StartPrice: {item.StartPrice}");
             Console.Write($" - Start Date: {item.StartDate}");
             Console.Write($" - End Date: {item.EndDate}");
-            //TODO Connect bids to auctions
-            Console.Write(" - Current Highest Bid: (not implemented)");
+            Console.Write($" - Current Highest Bid: {highest}");
         }
 
     }
@@ -148,11 +154,12 @@ class UserMethods
         int userId = user.id;
         Console.WriteLine("These are your current bids");   
         List<Bid> bids = SQL_Query.ShowUserBids(userId);
-        int i = 0;
+        
         //Show bidAmount its date and the Name of the Auction item
-        foreach(Bid item in bids)
+        for(int i = 0; i < bids.Count; i++)
         {
-            i++;
+            Bid item = bids[i];
+            
             Console.WriteLine($"[{i}] Auction name: {item.AuctionName} - Bid Amount: "+
             $"{item.BidAmount} - Bid Date: {item.BidDate}");
         }
@@ -184,6 +191,10 @@ class UserMethods
         };
 
         SQL_Execute.PlaceBid(bid);
+
+        Console.WriteLine($"Bid of {amount} placed on {selected.Name}");
+        Console.WriteLine("Press any key to continue...");
+        Console.ReadKey();
 
     }
 }
