@@ -80,6 +80,7 @@ class UserMethods
         }
 
     }
+    //TODO Användaren ska kunna redigera sina auktioner
 
     public static void CreateAuction(User user)
     {
@@ -152,17 +153,43 @@ class UserMethods
     public static void ShowUserBids(User user)
     {
         int userId = user.id;
-        Console.WriteLine("These are your current bids");   
+        Console.WriteLine("---Current Bids---");   
         List<Bid> bids = SQL_Query.ShowUserBids(userId);
+        List<Auctionh> auctions = SQL_Query.ShowActiveAuctions();
         
-        //Show bidAmount its date and the Name of the Auction item
+        
         for(int i = 0; i < bids.Count; i++)
         {
             Bid item = bids[i];
+
+            string status = item.IsOutbid ? "OUTBID" : "Leading";
             
-            Console.WriteLine($"[{i}] Auction name: {item.AuctionName} - Bid Amount: "+
-            $"{item.BidAmount} - Bid Date: {item.BidDate}");
+            Console.WriteLine($"[{i +1}] Auction name: {item.AuctionName} - Bid Amount: "+
+            $"{item.BidAmount} - Bid Date: {item.BidDate} - {status}");
         }
+        //Användaren ska nu kunna välja en Auktion dom är outbid på
+
+        Console.WriteLine("\n Select an Outbid Auction to make a bid ([0] cancel)");
+
+        int val;
+
+        while(true)
+        {
+            string input = Console.ReadLine() ?? "";
+            if(input == "0") return;
+            if(int.TryParse(input, out val) && val >= 1 && val <= bids.Count) break;
+            Console.WriteLine("Invalid choice, try again: ");
+            if(!bids[val-1].IsOutbid) break;
+            Console.WriteLine("Invalid choice, try again: ");
+        }
+
+        Bid selectedBid = bids[val-1];
+        Auctionh auction = auctions[selectedBid.AuctionId];
+
+        MakeBid(auction, user);
+        
+
+       
 
     }
 

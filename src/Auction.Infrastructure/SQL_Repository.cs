@@ -111,12 +111,15 @@ class SQL_Query
     {
         using var db = Database.Create();
 
-        var Bids = db.Query<Bid>("Select AuctionId, BidAmount, BidDate, Auction.Name from Bid "+
-        "join Auction on Auction.Id = AuctionId" + 
-        "where BidderId = @userid", new{userid = UserId}).ToList();
+        var bids = db.Query<Bid>(
+        "select b.AuctionId, b.BidAmount, b.BidDate, a.Name as AuctionName, " +
+        "b.BidAmount < (select max(BidAmount) from Bid where AuctionId = b.AuctionId) as IsOutbid " +
+        "from Bid b " +
+        "join Auction a on a.Id = b.AuctionId " +
+        "where b.BidderId = @userid",
+        new { userid = UserId }).ToList();
 
-
-        return Bids;
+        return bids;
     }
 
     public static decimal? GetHighestBid(int auctionid)
