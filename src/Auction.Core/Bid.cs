@@ -8,4 +8,7 @@ class Bid
     public decimal BidAmount {get; set;}
     public DateTime BidDate {get; set;}
 
+    //Inte i samma table
+    public string AuctionName {get; set;}
+
 }

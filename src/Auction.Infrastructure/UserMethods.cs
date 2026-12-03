@@ -123,8 +123,14 @@ class UserMethods
         int userId = user.id;
         Console.WriteLine("These are your current bids");   
         List<Bid> bids = SQL_Query.ShowUserBids(userId);
-        
+        int i = 0;
         //Show bidAmount its date and the Name of the Auction item
+        foreach(Bid item in bids)
+        {
+            i++;
+            Console.WriteLine($"[{i}] Auction name: {item.AuctionName} - Bid Amount: "+
+            $"{item.BidAmount} - Bid Date: {item.BidDate}");
+        }
 
     }
 }

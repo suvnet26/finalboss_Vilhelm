@@ -101,7 +101,9 @@ class SQL_Query
     {
         using var db = Database.Create();
 
-        var Bids = db.Query<Bid>("Select * from Bid where BidderId = @userid", new{userid = UserId}).ToList();
+        var Bids = db.Query<Bid>("Select AuctionId, BidAmount, BidDate, Auction.Name from Bid "+
+        "join Auction on Auction.Id = AuctionId" + 
+        "where BidderId = @userid", new{userid = UserId}).ToList();
 
 
         return Bids;
