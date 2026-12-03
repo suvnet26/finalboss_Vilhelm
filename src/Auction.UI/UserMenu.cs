@@ -42,7 +42,7 @@ public class UserMenu : IMenuOption
             {
                 case 1:
                     
-                    UserMethods.ShowActiveAuctions();                    
+                    UserMethods.ShowActiveAuctions(User);                    
                     break;      
 
                 case 2:

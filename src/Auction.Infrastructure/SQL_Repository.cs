@@ -24,6 +24,16 @@ class SQL_Execute
         "values(@SellerId, @StartDate, @EndDate, @StartPrice, @Name,@StatusId)",
         new {SellerId = auction.SellerId, StartDate = auction.StartDate, EndDate = auction.StartDate, Name = auction.Name, StatusId = auction.StatusId});
     }
+
+    public static void PlaceBid(Bid bid)
+    {
+        using var db = Database.Create();
+
+        db.Execute("insert into Bid(BidderId, AuctionId, BidAmount, BidDate)" +
+        "values(@BidderId, @AuctionId,@BidAmount, @BidDate)",
+        new {BidderId = bid.BidderId, AuctionId = bid.AuctionId, BidAmount = bid.BidAmount, BidDate = bid.BidDate});
+    }
+
 }
 
 class SQL_Query
@@ -107,6 +117,16 @@ class SQL_Query
 
 
         return Bids;
+    }
+
+    public static decimal? GetHighestBid(int auctionid)
+    {
+        using var db = Database.Create();
+
+        return db.ExecuteScalar<decimal?>(
+            "select max(BidAmount) from Bid where AuctionId = @AuctionId",
+            new {AuctionId = auctionid});
+
     }
 
     
