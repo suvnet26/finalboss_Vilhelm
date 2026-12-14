@@ -10,4 +10,13 @@ public class FakeSQL
         else return $"No user found with {email}";
     }
 
+    public static string isPasswordValid(string userpassword, string password)
+    {
+        if(userpassword == password)
+        {
+            return "value";
+        }
+        else return $"Incorrect Password";
+    }
+
 }
