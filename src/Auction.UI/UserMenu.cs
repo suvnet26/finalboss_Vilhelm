@@ -50,8 +50,11 @@ public class UserMenu : IMenuOption
                     UserMethods.ShowUserListedAuctions(User);
                     break;
                 case 3:
-                    UserMethods.ShowUserBids();
+                    UserMethods.ShowUserBids(User);
                     break;
+                case 4:
+                    UserMethods.ShowWatchlist(User);
+                break;
 
                 case 5:
 

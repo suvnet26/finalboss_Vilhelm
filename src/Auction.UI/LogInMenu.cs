@@ -26,7 +26,7 @@ public class LogInMenu : IMenuOption
             if(input == "0") return; // Cancel → back to Main
 
             //Kollar om det finns en användare med angiven email
-            // isValid = SQL_Query.EmailValidCheck(input);
+            //isValid = SQL_Query.EmailValidCheck(input);
         
             if(input == "test@email.com") isValid = true;
 
@@ -58,7 +58,7 @@ public class LogInMenu : IMenuOption
                 if(input == "0") return; // Cancel → back to Main
 
                 //Kollar lösenordet
-                //sValid = SQL_Query.PasswordValidCheck(input);
+                //isValid = SQL_Query.PasswordValidCheck(input);
                 if(input == "1234") isValid = true;
 
                 if(isValid == true)

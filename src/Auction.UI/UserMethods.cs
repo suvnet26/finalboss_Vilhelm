@@ -60,8 +60,7 @@ class UserMethods
 
         List<Auctionh> auctions = SQL_Query.ShowUserAuctions(userId);
 
-        
-
+       
         Console.WriteLine("\n --These are your current auctions--");
 
         for(int i = 0; i < auctions.Count; i++)
@@ -222,6 +221,47 @@ class UserMethods
         Console.WriteLine($"Bid of {amount} placed on {selected.Name}");
         Console.WriteLine("Press any key to continue...");
         Console.ReadKey();
+
+    }
+
+
+    public static void ShowWatchlist(User user)
+    {
+
+        List<Auctionh> auctions = SQL_Query.ShowWatchlistAuctions(user);
+
+        Console.WriteLine("\n --Watchlist auctions--");
+
+
+        for(int i = 0; i < auctions.Count; i++)
+        {   
+            Auctionh item = auctions[i];
+
+            decimal? highest = SQL_Query.GetHighestBid(item.Id);
+
+            Console.WriteLine("---------------");
+            Console.WriteLine($"[{i +1}] {item.Name}");
+            Console.WriteLine($"StartPrice: {item.StartPrice}");
+            Console.WriteLine($"Start Date: {item.StartDate}");
+            Console.WriteLine($"End Date: {item.EndDate}");
+            Console.WriteLine($"Current Highest Bid: {(highest == null? "No bids yet" : highest)}");
+        }
+
+        Console.WriteLine("\n Select an auction to bid on or cancel [0]");
+
+        int val;
+        while(true)
+        {
+            string input = Console.ReadLine() ?? "";
+            if(input == "0") return;
+            if(int.TryParse(input, out val) && val >= 1 && val <= auctions.Count) break;
+            Console.WriteLine("Invalid choice, try again: ");
+        }
+
+        Auctionh selectedAuction = auctions[val-1];
+        Auctionh auction = auctions[selectedAuction.Id];
+
+        MakeBid(auction, user);
 
     }
 }

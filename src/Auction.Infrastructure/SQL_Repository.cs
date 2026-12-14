@@ -104,7 +104,6 @@ class SQL_Query
 
         return auctions;
 
-
     }
 
     public static List<Bid> ShowUserBids(int UserId)
@@ -130,6 +129,22 @@ class SQL_Query
             "select max(BidAmount) from Bid where AuctionId = @AuctionId",
             new {AuctionId = auctionid});
 
+    }
+
+    public static List<Auctionh> ShowWatchlistAuctions(User user)
+    {
+        using var db = Database.Create();
+
+        var auctions = db.Query<Auctionh>(
+        """
+        select * from Auction
+        join Watchlist on Watchlist.AuctionId = Auction.Id 
+        where Watchlist.UserId = @UserId
+
+        """, new{UserId = user.id}
+        ).ToList();
+
+        return auctions;
     }
 
     
