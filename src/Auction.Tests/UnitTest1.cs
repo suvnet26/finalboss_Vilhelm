@@ -1,0 +1,13 @@
+﻿using System.Reflection.Metadata;
+
+namespace Auction.Tests;
+
+public class UnitTest1
+{
+    [Fact]
+    public void Test1()
+    {
+       
+        
+    }
+}
