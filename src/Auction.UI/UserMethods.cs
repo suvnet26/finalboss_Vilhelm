@@ -306,4 +306,15 @@ class UserMethods
         Console.ReadKey();
 
     }
+
+    public static void ShowWonAuctions(User user)
+    {
+        Console.WriteLine("Here are your won auction");
+
+        SQL_Query.ShowUserWonAuctions(user);
+
+        Console.WriteLine("Select and auction to make payment");
+
+
+    }
 }

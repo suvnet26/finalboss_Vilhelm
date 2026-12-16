@@ -165,6 +165,20 @@ class SQL_Query
     }
 
     
+    public static List<Auctionh> ShowUserWonAuctions(User user)
+    {
+        using var db = Database.Create();
+
+        var auctions = db.Query<Auctionh>(
+            """"
+
+            select a.EndDate, a.Name, b.BidAmount
+
+
+            """"
+
+        );
+    }
 
    
 }

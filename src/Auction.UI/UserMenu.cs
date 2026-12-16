@@ -33,7 +33,8 @@ public class UserMenu : IMenuOption
             Console.WriteLine("[3] Show My Bids");
             Console.WriteLine("[4] Show Watchlist");
             Console.WriteLine("[5] Create Auction");
-            Console.WriteLine("[6] Logout");
+            Console.WriteLine("[6] Show won auctions");
+            Console.WriteLine("[7] Logout");
 
             Console.Write("Choice: ");
             var input = int.Parse(Console.ReadLine());
@@ -63,8 +64,13 @@ public class UserMenu : IMenuOption
                 break;
 
                 case 6:
-                    Console.WriteLine("Logging out");
-                    return;     // leaves Run() → back to LogInMenu
+                    
+                    UserMethods.ShowWonAuctions(User);
+
+                    return;     
+                case 7:
+                Console.WriteLine("Logging out");
+                return;
             }
         }
     }
