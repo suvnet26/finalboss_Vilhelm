@@ -317,7 +317,7 @@ class UserMethods
 
         for(int i = 0; i < auctions.Count; i++)
         {
-            Console.WriteLine($"[{i}] Auction name: {auctions[i].Name}");
+            Console.WriteLine($"[{i+1}] Auction name: {auctions[i].Name}");
             Console.WriteLine($"Final price: {auctions[i].HighestBid}");
             Console.WriteLine($"Auction end date {auctions[i].EndDate}");
         }
@@ -331,7 +331,7 @@ class UserMethods
         {
             string input = Console.ReadLine() ?? "";
             if(input == "0") return;
-            if(int.TryParse(input, out choice) && choice < auctions.Count) break;
+            if(int.TryParse(input, out choice) && choice >= 1 && choice <= auctions.Count) break;
             Console.WriteLine("Invalid input, try again");
         }
 
@@ -342,14 +342,30 @@ class UserMethods
         userPayment.AuctionId = selected.Id;
         userPayment.PaymentAmount = selected.HighestBid;
 
+   
+
         Console.WriteLine("Enter credit card number: ");
         if (int.TryParse(Console.ReadLine(), out int creditCardNr)) userPayment.CreditCardNr = creditCardNr;
         
         Console.WriteLine("Enter CVC number: ");
         if (int.TryParse(Console.ReadLine(), out int CVCNr)) userPayment.CVCNr = CVCNr;
 
+        Console.WriteLine($"Confirm payment for: {selected.Name} - {selected.HighestBid}");
+        Console.WriteLine("[0] to cancel [1] to continue");
+
+        while(true)
+        {
+        string input = Console.ReadLine() ?? "";
+        if(input == "0") return;
+        if(input == "1") break;
+        Console.WriteLine("Invalid input, try again");
+        }
+
         Console.WriteLine("Processing payment...");
         Payment.PayAuction(userPayment);
+
+        Console.WriteLine($"Payment Complete for amount : {selected.HighestBid}");
+
 
 
     }

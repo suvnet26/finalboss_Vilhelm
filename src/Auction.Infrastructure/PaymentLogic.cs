@@ -9,7 +9,7 @@ class Payment
         uP.isPaid = true;
         //Registrear betalningen i systemet
         SQL_Execute.PayForAuction(uP);
-        SQL_Execute.SetAuctionStatus(3);
+        SQL_Execute.SetAuctionStatus(3, uP);
 
 
 

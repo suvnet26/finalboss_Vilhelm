@@ -50,11 +50,11 @@ class SQL_Execute
 
     }
 
-    public static void SetAuctionStatus(int statusId)
+    public static void SetAuctionStatus(int statusId, UserPayment uP)
     {
         using var db = Database.Create();
 
-        db.Execute("update Auction set StatusId = @StatusId", new {StatusId = statusId});
+        db.Execute("update Auction set StatusId = @StatusId where Id = @AuctionId", new {StatusId = statusId, AuctionId = uP.AuctionId});
     }
 }
 
@@ -194,12 +194,12 @@ class SQL_Query
         var auctions = db.Query<Auctionh>(
             """"
 
-            select a.EndDate, a.Name, b.BidAmount as HighestBid
+            select a.EndDate, a.Name, a.Id as Id, b.BidAmount as HighestBid
             from Auction a
             join Bid b on b.AuctionId = a.Id
             where b.BidderId = @UserId and StatusId = 2
 
-            """"
+            """", new {UserId = user.id}
 
         ).ToList();
 
