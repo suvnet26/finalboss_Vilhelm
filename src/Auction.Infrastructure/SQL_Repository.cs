@@ -128,17 +128,26 @@ class SQL_Query
 
     }
 
-    public static List<Bid> ShowUserBids(int UserId)
+    public static List<Bid> ShowUserBids(int userId)
     {
         using var db = Database.Create();
 
-        var bids = db.Query<Bid>(
-        "select b.AuctionId, b.BidAmount, b.BidDate, a.Name as AuctionName, " +
-        "b.BidAmount < (select max(BidAmount) from Bid where AuctionId = b.AuctionId) as IsOutbid " +
-        "from Bid b " +
-        "join Auction a on a.Id = b.AuctionId " +
-        "where b.BidderId = @userid",
-        new { userid = UserId }).ToList();
+          var bids = db.Query<Bid>(
+        """
+        SELECT b.AuctionId, MAX(b.BidAmount) AS BidAmount, MAX(b.BidDate) AS BidDate, a.Name AS AuctionName
+        FROM Bid b
+        JOIN Auction a ON a.Id = b.AuctionId
+        WHERE b.BidderId = @UserId
+        GROUP BY b.AuctionId, a.Name
+        """,
+        new { UserId = userId }
+        ).ToList();
+
+        foreach(var bid in bids)
+        {
+            decimal? highest = GetHighestBid(bid.AuctionId);
+            bid.IsOutbid = highest > bid.BidAmount;
+        }
 
         return bids;
     }

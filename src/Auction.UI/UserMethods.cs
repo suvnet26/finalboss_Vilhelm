@@ -201,14 +201,13 @@ class UserMethods
         {
             string input = Console.ReadLine() ?? "";
             if(input == "0") return;
-            if(int.TryParse(input, out val) && val >= 1 && val <= bids.Count) break;
+            if(int.TryParse(input, out val) && val >= 1 && val <= bids.Count && bids[val-1].IsOutbid) break;
             Console.WriteLine("Invalid choice, try again: ");
-            if(!bids[val-1].IsOutbid) break;
-            Console.WriteLine("Invalid choice, try again: ");
+            
         }
 
         Bid selectedBid = bids[val-1];
-        Auctionh auction = auctions[selectedBid.AuctionId];
+        Auctionh? auction = auctions.FirstOrDefault(a => a.Id == selectedBid.AuctionId);
 
         MakeBid(auction, user);
         
@@ -219,6 +218,21 @@ class UserMethods
 
     public static void MakeBid(Auctionh selected, User user)
     {
+
+        // kolla om användaren redan har bud på auktionen.
+        List<Bid> bids = SQL_Query.ShowUserBids(user.id);
+
+        foreach(var item in bids)
+        {
+            if(item.AuctionId == selected.Id && !item.IsOutbid)
+            {
+                Console.WriteLine("You already have a bid on this item");
+                Console.WriteLine("Press any key to continue...");
+                Console.ReadKey();
+                return;
+            }
+        }
+
 
         decimal minimum = MethodRepo.GetMinimumBid(SQL_Query.GetHighestBid(selected.Id) ?? selected.StartPrice);
 
