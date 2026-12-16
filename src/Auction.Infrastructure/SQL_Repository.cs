@@ -172,13 +172,18 @@ class SQL_Query
         var auctions = db.Query<Auctionh>(
             """"
 
-            select a.EndDate, a.Name, b.BidAmount
-
+            select a.EndDate, a.Name, b.BidAmount as HighestBid
+            from Auction a
+            join Bid b on b.AuctionId = a.Id
+            where b.BidderId = @UserId
 
             """"
 
-        );
-    }
+        ).ToList();
+
+        return auctions;
+
+        }
 
    
 }
