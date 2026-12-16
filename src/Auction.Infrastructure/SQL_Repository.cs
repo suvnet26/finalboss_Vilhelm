@@ -147,6 +147,23 @@ class SQL_Query
         return auctions;
     }
 
+    public static List<Bid> ShowAuctionBidHistory(Auctionh auction)
+    {
+        using var db = Database.Create();
+
+        var bids = db.Query<Bid>(
+        """"
+        
+        select b.*, a.Name as AuctionName
+        from Bid b
+        join Auction a on b.AuctionId = a.Id
+        where a.id = @AuctionId
+        """" , new{AuctionId = auction.Id}
+        ).ToList();
+
+        return bids;
+    }
+
     
 
    

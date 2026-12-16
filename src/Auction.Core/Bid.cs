@@ -13,6 +13,6 @@ class Bid
 
 
     //Inte i samma table
-    public string AuctionName {get; set;}
+    public string AuctionName {get; set;} 
 
 }

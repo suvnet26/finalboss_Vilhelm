@@ -25,8 +25,9 @@ class UserMethods
             Console.WriteLine($"Current Highest Bid: {(highest == null? "No bids yet" : highest)}");
         }
 
-      
-        Console.WriteLine("\nSelect an Auction to make a bid ([0] cancel)");
+        
+
+        Console.WriteLine("\nSelect an Auction to make a bid or see bid history ([0] cancel)");
         int val;
         while (true)
         {
@@ -38,17 +39,38 @@ class UserMethods
 
         Auctionh selected = auctions[val -1];
 
-        //Kollar om användaren försöker lägga ett bud på sin egna auktion
-        if(selected.SellerId == user.id)
+        Console.WriteLine("\n [1] to make a bid. [2] to see bid history. [0] to cancel");
+        int choice;
+        while(true)
         {
-            Console.WriteLine("You can't bid on your own auction");
-            Console.ReadKey();
-            return;
+            string input = Console.ReadLine() ?? "";
+            if(input == "0") return;
+            if(int.TryParse(input, out choice) && choice < 3) break;
+            Console.WriteLine("Invalid choice, try again: ");
+        }
+        
+        
+        switch (choice)
+        {
+            case 1:
+
+                //Kollar om användaren försöker lägga ett bud på sin egna auktion
+                if(selected.SellerId == user.id)
+                {
+                Console.WriteLine("You can't bid on your own auction");
+                Console.ReadKey();
+                return;
+                }
+                // Ange bud 
+                 MakeBid(selected, user);
+                break;
+            case 2:
+
+            ShowBidHistory(selected);
+                break;
         }
 
-        // Ange bud 
-
-        MakeBid(selected, user);
+        
 
 
     }
@@ -265,6 +287,23 @@ class UserMethods
         Auctionh auction = auctions[selectedAuction.Id];
 
         MakeBid(auction, user);
+
+    }
+
+    private static void ShowBidHistory(Auctionh auction)
+    {
+        List<Bid> bids = SQL_Query.ShowAuctionBidHistory(auction);
+        
+        Console.WriteLine($"Bid History for {bids[0].AuctionName}");
+        for(int i = 0; i < bids.Count; i++)
+        {
+            Console.WriteLine($"\nBid amount: {bids[i].BidAmount}");
+            Console.WriteLine($"Bidder id: {bids[i].BidderId}");
+            Console.WriteLine($"Bid date: {bids[i].BidDate}");
+        }
+
+        Console.WriteLine("\n\n\nPress any key to continue...");
+        Console.ReadKey();
 
     }
 }
