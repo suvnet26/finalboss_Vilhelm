@@ -33,7 +33,29 @@ class SQL_Execute
         "values(@BidderId, @AuctionId,@BidAmount, @BidDate)",
         new {BidderId = bid.BidderId, AuctionId = bid.AuctionId, BidAmount = bid.BidAmount, BidDate = bid.BidDate});
     }
+    
 
+    public static void PayForAuction(UserPayment uP)
+    {
+        using var db = Database.Create();
+
+        db.Execute(
+            """
+            insert into UserPayments(UserId, CreditCardNr, CVC, AuctionId, PaidDate, PaymentAmount, IsPaid)
+            values(@UserId, @CreditCardNr, @CVC, @AuctionId, @PaidDate, @PaymentAmount, @IsPaid)
+
+            """, new{UserId = uP.UserId, CreditCardNr = uP.CreditCardNr, CVC = uP.CVCNr, AuctionId = uP.AuctionId, PaidDate = uP.PaidDate, PaymentAmount = uP.PaymentAmount, IsPaid = uP.isPaid}
+
+        );
+
+    }
+
+    public static void SetAuctionStatus(int statusId)
+    {
+        using var db = Database.Create();
+
+        db.Execute("update Auction set StatusId = @StatusId", new {StatusId = statusId});
+    }
 }
 
 class SQL_Query
@@ -175,7 +197,7 @@ class SQL_Query
             select a.EndDate, a.Name, b.BidAmount as HighestBid
             from Auction a
             join Bid b on b.AuctionId = a.Id
-            where b.BidderId = @UserId
+            where b.BidderId = @UserId and StatusId = 2
 
             """"
 
@@ -185,5 +207,6 @@ class SQL_Query
 
         }
 
+    
    
 }

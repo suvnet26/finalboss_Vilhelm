@@ -12,4 +12,8 @@ class UserPayment
 
     public bool isPaid {get; set;}
 
+    public decimal? PaymentAmount {get; set;}
+
+    public DateTime PaidDate {get; set;}
+
 }

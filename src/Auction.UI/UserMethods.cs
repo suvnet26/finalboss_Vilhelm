@@ -309,11 +309,47 @@ class UserMethods
 
     public static void ShowWonAuctions(User user)
     {
-        Console.WriteLine("Here are your won auction");
+        Console.WriteLine("Here are your won auctions");
 
-        SQL_Query.ShowUserWonAuctions(user);
+        // Visar alla auktioner som är över och användaren har högsta bud på.
 
-        Console.WriteLine("Select and auction to make payment");
+        List<Auctionh> auctions = SQL_Query.ShowUserWonAuctions(user);
+
+        for(int i = 0; i < auctions.Count; i++)
+        {
+            Console.WriteLine($"[{i}] Auction name: {auctions[i].Name}");
+            Console.WriteLine($"Final price: {auctions[i].HighestBid}");
+            Console.WriteLine($"Auction end date {auctions[i].EndDate}");
+        }
+
+        Console.WriteLine("Select and auction to make payment ([0] cancel)");
+
+
+        
+        int choice;
+        while(true)
+        {
+            string input = Console.ReadLine() ?? "";
+            if(input == "0") return;
+            if(int.TryParse(input, out choice) && choice < auctions.Count) break;
+            Console.WriteLine("Invalid input, try again");
+        }
+
+        Auctionh selected = auctions[choice-1];
+
+        UserPayment userPayment = new();
+        userPayment.UserId = user.id;
+        userPayment.AuctionId = selected.Id;
+        userPayment.PaymentAmount = selected.HighestBid;
+
+        Console.WriteLine("Enter credit card number: ");
+        if (int.TryParse(Console.ReadLine(), out int creditCardNr)) userPayment.CreditCardNr = creditCardNr;
+        
+        Console.WriteLine("Enter CVC number: ");
+        if (int.TryParse(Console.ReadLine(), out int CVCNr)) userPayment.CVCNr = CVCNr;
+
+        Console.WriteLine("Processing payment...");
+        Payment.PayAuction(userPayment);
 
 
     }
