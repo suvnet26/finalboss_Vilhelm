@@ -22,7 +22,7 @@ class SQL_Execute
 
         db.Execute("insert into Auction(SellerId, StartDate, EndDate, StartPrice, Name, StatusId)"+ 
         "values(@SellerId, @StartDate, @EndDate, @StartPrice, @Name,@StatusId)",
-        new {SellerId = auction.SellerId, StartDate = auction.StartDate, EndDate = auction.StartDate, Name = auction.Name, StatusId = auction.StatusId});
+        new {SellerId = auction.SellerId, StartDate = auction.StartDate, EndDate = auction.EndDate, Name = auction.Name, StatusId = auction.StatusId, StartPrice = auction.StartPrice});
     }
 
     public static void PlaceBid(Bid bid)
@@ -44,7 +44,7 @@ class SQL_Query
 
         using var db = Database.Create();
 
-        isValid = db.ExecuteScalar<bool>("select exists(select 1 from User where Email @Email)"
+        isValid = db.ExecuteScalar<bool>("select exists(select 1 from User where Email = @Email)"
         , new {Email = email});
 
         return isValid;
@@ -57,7 +57,7 @@ class SQL_Query
 
         using var db = Database.Create();
 
-        isValid = db.ExecuteScalar<bool>("select exists(select 1 from User where Password @Password)"
+        isValid = db.ExecuteScalar<bool>("select exists(select 1 from User where Password = @Password)"
         , new {Password = password});
 
         return isValid;
@@ -68,7 +68,7 @@ class SQL_Query
         using var db = Database.Create();
 
         int id = db.QuerySingle<int>("select Id from User " +
-        "where Email is @Email", new {Email = email});
+        "where Email = @Email", new {Email = email});
 
         return id;
 

@@ -14,10 +14,10 @@ public class UserMenu : IMenuOption
     {
         User = user;
 
-        User.Name = "John Svensson";
         
-        //User.id = SQL_Query.GetUserIdFromEmail(User.Email);
-        //User.Name = SQL_Query.GetUserNameFromId(User.id);
+        
+        User.id = SQL_Query.GetUserIdFromEmail(User.Email);
+        User.Name = SQL_Query.GetUserNameFromId(User.id);
     }
 
     public void Run()
@@ -35,7 +35,7 @@ public class UserMenu : IMenuOption
             Console.WriteLine("[5] Create Auction");
             Console.WriteLine("[6] Logout");
 
-            Console.Write("Val: ");
+            Console.Write("Choice: ");
             var input = int.Parse(Console.ReadLine());
 
             switch (input)

@@ -78,8 +78,11 @@ class UserMethods
             Console.Write($" - Current Highest Bid: {highest}");
         }
 
+        Console.WriteLine("\n\n\nPress any key to continue...");
+        Console.ReadKey();
+
     }
-    //TODO Användaren ska kunna redigera sina auktioner
+   
 
     public static void CreateAuction(User user)
     {
