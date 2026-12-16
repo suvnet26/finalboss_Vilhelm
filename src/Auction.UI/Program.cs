@@ -24,10 +24,18 @@ public class Program
         Console.WriteLine(item);
         }
 
-        Console.Write("Val: ");
-        var input = int.Parse(Console.ReadLine());
+        Console.Write("Choice: ");
+        int choice;
 
-        options[input-1].Run();   
+        while(true)
+        {
+        var input = Console.ReadLine();
+        if(int.TryParse(input, out choice)) break;
+        Console.WriteLine("Invalid input, try again");
+
+        }
+
+        options[choice-1].Run();   
         }       
     }
 }

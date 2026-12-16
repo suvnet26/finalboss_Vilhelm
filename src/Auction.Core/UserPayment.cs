@@ -1,3 +1,5 @@
+namespace Auction.Core;
+
 class UserPayment
 {
 

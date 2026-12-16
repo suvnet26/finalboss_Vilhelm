@@ -1,5 +1,6 @@
 using Auction.Core;
-using Auction.Infrastructure;
+namespace Auction.Infrastructure;
+
 
 class Payment
 {
@@ -10,8 +11,6 @@ class Payment
         //Registrear betalningen i systemet
         SQL_Execute.PayForAuction(uP);
         SQL_Execute.SetAuctionStatus(3, uP);
-
-
 
     }
 }

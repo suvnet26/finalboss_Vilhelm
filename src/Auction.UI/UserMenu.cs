@@ -37,8 +37,9 @@ public class UserMenu : IMenuOption
             Console.WriteLine("[7] Logout");
 
             Console.Write("Choice: ");
+            
             var input = int.Parse(Console.ReadLine());
-
+            
             switch (input)
             {
                 case 1:

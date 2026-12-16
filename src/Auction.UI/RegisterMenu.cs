@@ -38,7 +38,7 @@ public class RegisterMenu : IMenuOption
         user.Name = Console.ReadLine();
         Console.WriteLine("Registering Complete");
         
-        //TODO Disabled currently
+       
         SQL_Execute.RegisterUser(user);
 
     }
